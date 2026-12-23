@@ -4,40 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLOTV</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<h1>GLOTV</h1>
-<input id="q" type="search" placeholder="نام کانال، کشور یا دسته (انگلیسی)" aria-label="جست‌وجو">
-<div class="row">
-  <select id="country" aria-label="کشور"></select>
+<header>
+  <b>GLOTV</b>
+  <input id="q" type="search" placeholder="کانال یا کشور (انگلیسی)" aria-label="جست‌وجو">
   <select id="category" aria-label="دسته"></select>
-  <button id="favOnly" aria-pressed="false" aria-label="فقط علاقه‌مندی‌ها">★</button>
-</div>
+  <button id="favOnly" aria-pressed="false" aria-label="علاقه‌مندی‌ها">★</button>
+</header>
+<div id="globe"></div>
+<h2 id="title" role="status"></h2>
+<div id="list"></div>
+
+<details>
+  <summary>پخش لینک دستی (مسئولیت با شماست)</summary>
+  <input id="url" type="url" dir="ltr" placeholder="https://…/index.m3u8">
+  <button id="playUrl">پخش</button>
+</details>
+<footer>داده‌ها: iptv-org و world-countries (مجوز ODbL). لینک‌های پخش از فهرست عمومی‌اند و مجوز بازنشرشان تأیید نشده است. جای نام‌ها روی کره تقریبی و در حد کشور است.</footer>
 
 <section id="player" hidden>
   <video id="video" controls playsinline></video>
-  <div class="row"><b id="now"></b><span id="state" role="status"></span></div>
-  <div class="row"><button id="retry">تلاش دوباره</button><button id="closePlayer">بستن پخش</button></div>
+  <p><b id="now" dir="auto"></b> <span id="state" role="status"></span></p>
+  <button id="fav" aria-label="علاقه‌مندی">☆</button>
+  <button id="retry">تلاش دوباره</button>
+  <button id="closePlayer">بستن</button>
 </section>
 
-<details>
-  <summary>پخش لینک دستی</summary>
-  <p>فقط لینک https از نوع HLS (پسوند m3u8). مسئولیت لینک با خودتان است و کانال تأییدشدهٔ GLOTV حساب نمی‌شود.</p>
-  <div class="row"><input id="url" type="url" dir="ltr" placeholder="https://…/index.m3u8"><button id="playUrl">پخش</button></div>
-</details>
-
-<p id="info" role="status"></p>
-<ul id="list"></ul>
-<button id="more" hidden>نمایش بیشتر</button>
-
-<footer>
-  <p>اطلاعات کانال‌ها از <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org</a></p>
-  <button id="clear">پاک کردن علاقه‌مندی‌ها</button>
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.1/dist/globe.gl.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.1/dist/hls.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
