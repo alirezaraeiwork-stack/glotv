@@ -1,0 +1,22 @@
+:root{color-scheme:light dark;--bg:#eef1f6;--surface:#fff;--ink:#101828;--muted:#5b6478;--accent:#1d4ed8;--on-accent:#fff;--line:#8884}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1222;--surface:#151d33;--ink:#e9edf7;--muted:#9aa6c0;--accent:#7aa2ff;--on-accent:#0c1222}}
+*{box-sizing:border-box}
+body{max-width:720px;margin:0 auto;padding:14px;font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{margin:0 0 12px;font-weight:900;direction:ltr;text-align:right}
+/* TV test-card color bars */
+h1::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#c0c0c0 0 14.3%,#c0c000 0 28.6%,#00c0c0 0 42.9%,#00c000 0 57.1%,#c000c0 0 71.4%,#c00000 0 85.7%,#0000c0 0)}
+input,select,button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent)}
+input{width:100%}
+.row{display:flex;gap:8px;margin:8px 0;align-items:center}
+.row select,.row input{flex:1;min-width:0}
+button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+#player{position:sticky;top:0;z-index:1;background:var(--bg)}
+video{width:100%;aspect-ratio:16/9;background:#000}
+ul{list-style:none;padding:0}
+li{display:flex;gap:10px;align-items:center;background:var(--surface);padding:10px;border-bottom:1px solid var(--line)}
+.tile{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.meta{flex:1;min-width:0;display:flex;flex-direction:column}
+small,p,#state{color:var(--muted)}
+a{color:var(--accent);white-space:nowrap}
