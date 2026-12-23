@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOTV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>GLOTV</h1>
+<input id="q" type="search" placeholder="نام کانال، کشور یا دسته (انگلیسی)" aria-label="جست‌وجو">
+<div class="row">
+  <select id="country" aria-label="کشور"></select>
+  <select id="category" aria-label="دسته"></select>
+  <button id="favOnly" aria-pressed="false" aria-label="فقط علاقه‌مندی‌ها">★</button>
+</div>
+
+<section id="player" hidden>
+  <video id="video" controls playsinline></video>
+  <div class="row"><b id="now"></b><span id="state" role="status"></span></div>
+  <div class="row"><button id="retry">تلاش دوباره</button><button id="closePlayer">بستن پخش</button></div>
+</section>
+
+<details>
+  <summary>پخش لینک دستی</summary>
+  <p>فقط لینک https از نوع HLS (پسوند m3u8). مسئولیت لینک با خودتان است و کانال تأییدشدهٔ GLOTV حساب نمی‌شود.</p>
+  <div class="row"><input id="url" type="url" dir="ltr" placeholder="https://…/index.m3u8"><button id="playUrl">پخش</button></div>
+</details>
+
+<p id="info" role="status"></p>
+<ul id="list"></ul>
+<button id="more" hidden>نمایش بیشتر</button>
+
+<footer>
+  <p>اطلاعات کانال‌ها از <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org</a></p>
+  <button id="clear">پاک کردن علاقه‌مندی‌ها</button>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.1/dist/hls.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
